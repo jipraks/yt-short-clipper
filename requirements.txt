@@ -5,7 +5,7 @@
 openai>=1.0.0
 
 # YouTube download
-yt-dlp>=2026.11.23
+yt-dlp>=2026.12.12
 
 # Video / image processing
 opencv-python>=4.8.0
