@@ -205,6 +205,7 @@ def _download_section_module(
 ) -> str:
     import yt_dlp
 
+    log(f"yt-dlp module v{yt_dlp.version.__version__}")
     log(f"Downloading section {start_time} -> {end_time}...")
 
     _setup_ytdlp_env()
@@ -302,8 +303,8 @@ def _download_section_module(
                 log(f"⏳ Still downloading: {detail}, {elapsed}s elapsed (no progress % yet)")
             else:
                 log(
-                    f"⏳ Still waiting for download data... {elapsed}s elapsed, "
-                    f"{since_last_log}s since last activity"
+                    f"⏳ Download still running; yt-dlp has not reported fragment progress yet ({elapsed}s elapsed, "
+                    f"{since_last_log}s since last progress event)"
                 )
 
     hb_thread = threading.Thread(target=heartbeat, daemon=True, name="yt-dlp-heartbeat")
